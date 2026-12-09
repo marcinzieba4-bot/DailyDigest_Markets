@@ -2,6 +2,26 @@
 
 The mapped-sector strategy is isolated in this directory. Its entry point is [mapp_strategy.py](mapp_strategy.py), and simulated outputs use `strategy_id=mapp_strategy`.
 
+## RetailPulse on zembihf.xyz
+
+The chosen version (fixed 25%, unhedged, GLD kept, no stop-loss, no text filter) is published as **RetailPulse** in the Discretionary AI Strategies tab of zembihf.xyz, with *What is on now*, *Strategy*, *Backtest* and *Trades* pages. The strategy document is [STRATEGY.md](STRATEGY.md).
+
+Refresh after each U.S. close, from this directory in a fresh copy:
+
+~~~bash
+python mapp_strategy.py extended-history --start 2022-01-01 --end <last completed session> --workers 12
+~~~
+
+~~~bash
+python mapp_strategy.py live-state --root .
+~~~
+
+~~~bash
+python mapp_strategy.py site --deploy
+~~~
+
+`live-state` replays the frozen clock on the run and stops unless it reproduces every reserved window and funded trade. `site --deploy` needs `AWS_Key` / `AWS_Pass`. It backs up every object it replaces under `backups/<stamp>-retailpulse/`, upserts only RetailPulse's registry entry, and patches only the hub's embedded registry copy.
+
 ## Fixed 25% backtest with full archive coverage
 
 The unhedged `absolute_reserved` schedule returned **+22.31% net** with a **−3.55% maximum closing drawdown** across 1,227 market sessions through November 20, 2026. The replay used 1,281 reports and a 25% opening-equity budget for every basket. [Risk report, P&L chart and complete trade history](backtests/2022_2026_no_gaps_fixed25/README.md) · [PDF strategy report](backtests/2022_2026_no_gaps_fixed25/mapp_strategy_report.pdf)

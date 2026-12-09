@@ -7,6 +7,8 @@ ROOT=Path(__file__).resolve().parent
 COMMANDS={
     "relative-clock":("ci/run_relative_clock.py",[],"Compare absolute/relative SMA20 and reservation-after-fill rules across the three hedge policies"),
     "extended-history":("ci/run_extended_history.py",[],"Run the three policies on extended history with explicit missing-month entry blocking"),
+    "live-state":("site/live_state.py",[],"RetailPulse: replay a completed extended-history run and write the live state for zembihf.xyz"),
+    "site":("site/build_site.py",[],"RetailPulse: build the zembihf.xyz pages from the live state; --deploy publishes them"),
     "stoploss-sensitivity":("ci/stoploss_sensitivity.py",[],"Re-simulate unhedged25 from a completed extended-history run with -5/-8/-10% stops"),
     "fetch":("ci/fetch_inputs.py",[],"Fetch the one approved local source/price snapshot"),
     "prepare":("prepare_study.py",[],"Prepare fixed schedules and freeze exact inputs"),

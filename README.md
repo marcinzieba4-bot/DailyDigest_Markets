@@ -2,6 +2,8 @@
 
 ## mapp_strategy — mapped-sector retail themes
 
+Published as **RetailPulse** in the Discretionary AI Strategies tab of [zembihf.xyz](https://zembihf.xyz/discretionary-ai/#retailpulse/now). Strategy document: [STRATEGY.md](strategies/mapp_strategy/STRATEGY.md).
+
 The strategy is isolated in [strategies/mapp_strategy](strategies/mapp_strategy/README.md), with a named [entry point](strategies/mapp_strategy/mapp_strategy.py) and [153-stock sector crosswalk](strategies/mapp_strategy/sector_mapping.csv).
 
 The latest [fixed 25% backtest with full archive coverage](strategies/mapp_strategy/backtests/2022_2026_no_gaps_fixed25/README.md) covers January 2022 through November 20, 2026. It includes the risk and recovery statistics, daily P&L chart, and all 55 trades for the unhedged strategy without martingale sizing.
