@@ -1,3 +1,11 @@
+Archive index pagination for the daily report Lambda (daily-trends-digest).
+
+Status: DEPLOYED 2026-12-27 15:07 UTC, code SHA-256 Xt6rtRNG8saonxEnv+uIz9EaruEJZgc7R1ARrzEFe/g=
+Applies to the Lambda source on the retrospective branches (blob 8400236d).
+Those branches still hold the unpatched source: apply this with
+`git apply` before running deploy_report.py from any of them, or the
+archive index goes back to listing only the oldest 1,000 reports.
+
 diff --git a/lambda_function.py b/lambda_function.py
 index 8400236d..3aeba42a 100644
 --- a/lambda_function.py
