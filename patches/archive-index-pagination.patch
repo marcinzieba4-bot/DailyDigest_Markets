@@ -1,0 +1,19 @@
+diff --git a/lambda_function.py b/lambda_function.py
+index 8400236d..3aeba42a 100644
+--- a/lambda_function.py
++++ b/lambda_function.py
+@@ -1406,9 +1406,13 @@ def save_html_to_s3(full_html):
+         s3.put_object(Bucket=S3_BUCKET, Key=f"{REPORTS_PREFIX}/latest.html", Body=full_html.encode('utf-8'), ContentType='text/html; charset=utf-8')
+         logger.info(f"HTML report saved → s3://{S3_BUCKET}/{archive_key}")
+ 
++        # list_objects_v2 returns at most 1,000 keys, oldest first: without paging,
++        # the newest reports drop out of the index once the archive outgrows that.
++        pages = s3.get_paginator('list_objects_v2').paginate(
++            Bucket=S3_BUCKET, Prefix=f"{REPORTS_PREFIX}/archive/")
+         keys = sorted({
+             obj['Key'].rsplit('/', 1)[-1].replace('.html', '')
+-            for obj in s3.list_objects_v2(Bucket=S3_BUCKET, Prefix=f"{REPORTS_PREFIX}/archive/").get('Contents', [])
++            for page in pages for obj in page.get('Contents', [])
+         }, reverse=True)
+ 
+         rows = '\n'.join(
